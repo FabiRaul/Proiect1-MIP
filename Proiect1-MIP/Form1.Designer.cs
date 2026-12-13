@@ -40,9 +40,11 @@
             cuvinteCheieToolStripMenuItem = new ToolStripMenuItem();
             vizualizareStergereToolStripMenuItem = new ToolStripMenuItem();
             adaugareToolStripMenuItem = new ToolStripMenuItem();
+            topBarPanel = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)webView).BeginInit();
             toolStrip1.SuspendLayout();
             menuStrip1.SuspendLayout();
+            topBarPanel.SuspendLayout();
             SuspendLayout();
             // 
             // webView
@@ -51,9 +53,9 @@
             webView.CreationProperties = null;
             webView.DefaultBackgroundColor = Color.White;
             webView.Dock = DockStyle.Fill;
-            webView.Location = new Point(0, 101);
+            webView.Location = new Point(0, 0);
             webView.Name = "webView";
-            webView.Size = new Size(1062, 572);
+            webView.Size = new Size(1062, 673);
             webView.TabIndex = 1;
             webView.TabStop = false;
             webView.ZoomFactor = 1D;
@@ -108,24 +110,27 @@
             // toolStrip1
             // 
             toolStrip1.BackColor = Color.Silver;
+            toolStrip1.Dock = DockStyle.None;
+            toolStrip1.GripStyle = ToolStripGripStyle.Hidden;
             toolStrip1.ImageScalingSize = new Size(20, 20);
             toolStrip1.Items.AddRange(new ToolStripItem[] { btnBack, btnForward, btnHome, txtAddress, btnGo });
-            toolStrip1.Location = new Point(0, 34);
+            toolStrip1.Location = new Point(161, 0);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Padding = new Padding(180, 20, 0, 20);
-            toolStrip1.Size = new Size(1062, 67);
+            toolStrip1.Padding = new Padding(30, 20, 200, 20);
+            toolStrip1.Size = new Size(918, 67);
             toolStrip1.TabIndex = 0;
             toolStrip1.Text = "toolStrip1";
             // 
             // menuStrip1
             // 
             menuStrip1.BackColor = Color.Silver;
+            menuStrip1.Dock = DockStyle.None;
             menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { cuvinteCheieToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(30, 5, 0, 5);
-            menuStrip1.Size = new Size(1062, 34);
+            menuStrip1.Padding = new Padding(30, 20, 0, 20);
+            menuStrip1.Size = new Size(161, 64);
             menuStrip1.TabIndex = 2;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -144,6 +149,7 @@
             vizualizareStergereToolStripMenuItem.Name = "vizualizareStergereToolStripMenuItem";
             vizualizareStergereToolStripMenuItem.Size = new Size(225, 26);
             vizualizareStergereToolStripMenuItem.Text = "Vizualizare / Stergere";
+            vizualizareStergereToolStripMenuItem.Click += vizualizareStergereToolStripMenuItem_Click;
             // 
             // adaugareToolStripMenuItem
             // 
@@ -151,6 +157,20 @@
             adaugareToolStripMenuItem.Name = "adaugareToolStripMenuItem";
             adaugareToolStripMenuItem.Size = new Size(225, 26);
             adaugareToolStripMenuItem.Text = "Adaugare";
+            adaugareToolStripMenuItem.Click += adaugareToolStripMenuItem_Click;
+            // 
+            // topBarPanel
+            // 
+            topBarPanel.AutoSize = true;
+            topBarPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            topBarPanel.Controls.Add(menuStrip1);
+            topBarPanel.Controls.Add(toolStrip1);
+            topBarPanel.Dock = DockStyle.Top;
+            topBarPanel.Location = new Point(0, 0);
+            topBarPanel.Name = "topBarPanel";
+            topBarPanel.Size = new Size(1062, 67);
+            topBarPanel.TabIndex = 3;
+            topBarPanel.WrapContents = false;
             // 
             // Form1
             // 
@@ -158,18 +178,20 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightGray;
             ClientSize = new Size(1062, 673);
+            Controls.Add(topBarPanel);
             Controls.Add(webView);
-            Controls.Add(toolStrip1);
-            Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "fabritzioSEARCH";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)webView).EndInit();
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            topBarPanel.ResumeLayout(false);
+            topBarPanel.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -186,5 +208,6 @@
         private ToolStripMenuItem cuvinteCheieToolStripMenuItem;
         private ToolStripMenuItem vizualizareStergereToolStripMenuItem;
         private ToolStripMenuItem adaugareToolStripMenuItem;
+        private FlowLayoutPanel topBarPanel;
     }
 }
