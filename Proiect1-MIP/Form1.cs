@@ -2,7 +2,7 @@ namespace Proiect1_MIP
 {
     public partial class Form1 : Form
     {
-        List<string> cuvinteInterzise = new List<string> {"six seven", "67", "rizz", "arma", "droguri", "floricica dansatoarea", "PSD", "calin georgescu", "arme"};
+        List<string> cuvinteInterzise = new List<string> { "six seven", "67", "rizz", "arma", "droguri", "floricica dansatoarea", "PSD", "calin georgescu", "arme" };
         public Form1()
         {
             InitializeComponent();

@@ -36,8 +36,13 @@
             txtAddress = new ToolStripTextBox();
             btnGo = new ToolStripButton();
             toolStrip1 = new ToolStrip();
+            menuStrip1 = new MenuStrip();
+            cuvinteCheieToolStripMenuItem = new ToolStripMenuItem();
+            vizualizareStergereToolStripMenuItem = new ToolStripMenuItem();
+            adaugareToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)webView).BeginInit();
             toolStrip1.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // webView
@@ -46,9 +51,9 @@
             webView.CreationProperties = null;
             webView.DefaultBackgroundColor = Color.White;
             webView.Dock = DockStyle.Fill;
-            webView.Location = new Point(0, 67);
+            webView.Location = new Point(0, 101);
             webView.Name = "webView";
-            webView.Size = new Size(1062, 606);
+            webView.Size = new Size(1062, 572);
             webView.TabIndex = 1;
             webView.TabStop = false;
             webView.ZoomFactor = 1D;
@@ -105,12 +110,47 @@
             toolStrip1.BackColor = Color.Silver;
             toolStrip1.ImageScalingSize = new Size(20, 20);
             toolStrip1.Items.AddRange(new ToolStripItem[] { btnBack, btnForward, btnHome, txtAddress, btnGo });
-            toolStrip1.Location = new Point(0, 0);
+            toolStrip1.Location = new Point(0, 34);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Padding = new Padding(180, 20, 0, 20);
             toolStrip1.Size = new Size(1062, 67);
             toolStrip1.TabIndex = 0;
             toolStrip1.Text = "toolStrip1";
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.BackColor = Color.Silver;
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { cuvinteCheieToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Padding = new Padding(30, 5, 0, 5);
+            menuStrip1.Size = new Size(1062, 34);
+            menuStrip1.TabIndex = 2;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // cuvinteCheieToolStripMenuItem
+            // 
+            cuvinteCheieToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { vizualizareStergereToolStripMenuItem, adaugareToolStripMenuItem });
+            cuvinteCheieToolStripMenuItem.Font = new Font("Impact", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cuvinteCheieToolStripMenuItem.Image = (Image)resources.GetObject("cuvinteCheieToolStripMenuItem.Image");
+            cuvinteCheieToolStripMenuItem.Name = "cuvinteCheieToolStripMenuItem";
+            cuvinteCheieToolStripMenuItem.Size = new Size(129, 24);
+            cuvinteCheieToolStripMenuItem.Text = "Cuvinte cheie";
+            // 
+            // vizualizareStergereToolStripMenuItem
+            // 
+            vizualizareStergereToolStripMenuItem.Image = (Image)resources.GetObject("vizualizareStergereToolStripMenuItem.Image");
+            vizualizareStergereToolStripMenuItem.Name = "vizualizareStergereToolStripMenuItem";
+            vizualizareStergereToolStripMenuItem.Size = new Size(225, 26);
+            vizualizareStergereToolStripMenuItem.Text = "Vizualizare / Stergere";
+            // 
+            // adaugareToolStripMenuItem
+            // 
+            adaugareToolStripMenuItem.Image = (Image)resources.GetObject("adaugareToolStripMenuItem.Image");
+            adaugareToolStripMenuItem.Name = "adaugareToolStripMenuItem";
+            adaugareToolStripMenuItem.Size = new Size(225, 26);
+            adaugareToolStripMenuItem.Text = "Adaugare";
             // 
             // Form1
             // 
@@ -120,12 +160,16 @@
             ClientSize = new Size(1062, 673);
             Controls.Add(webView);
             Controls.Add(toolStrip1);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)webView).EndInit();
             toolStrip1.ResumeLayout(false);
             toolStrip1.PerformLayout();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -138,5 +182,9 @@
         private ToolStripTextBox txtAddress;
         private ToolStripButton btnGo;
         private ToolStrip toolStrip1;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem cuvinteCheieToolStripMenuItem;
+        private ToolStripMenuItem vizualizareStergereToolStripMenuItem;
+        private ToolStripMenuItem adaugareToolStripMenuItem;
     }
 }
