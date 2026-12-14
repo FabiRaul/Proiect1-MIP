@@ -39,7 +39,7 @@ namespace Proiect1_MIP
         }
 
 
-        string HomeUrl = "https://www.google.com/";
+        string HomeUrl = "https://fabiraul.github.io/salut/";
 
         private void btnGo_Click(object sender, EventArgs e)
         {
