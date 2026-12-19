@@ -52,13 +52,13 @@
             // 
             // btnOK
             // 
-            btnOK.DialogResult = DialogResult.OK;
             btnOK.Location = new Point(226, 72);
             btnOK.Name = "btnOK";
             btnOK.Size = new Size(94, 29);
             btnOK.TabIndex = 2;
             btnOK.Text = "OK";
             btnOK.UseVisualStyleBackColor = true;
+            btnOK.Click += btnOK_Click;
             // 
             // btnCancel
             // 

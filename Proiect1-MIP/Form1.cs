@@ -104,16 +104,25 @@ namespace Proiect1_MIP
             if(result == DialogResult.OK)
             {
                 string keyword = adaugare.Keyword;
-                if (!string.IsNullOrWhiteSpace(keyword))
+                
+                if(cuvinteInterzise.Contains(keyword.ToLower()))
                 {
-                    cuvinteInterzise.Add(keyword.ToLower());
-                    MessageBox.Show($"Cuvântul cheie '{keyword}' a fost adăugat cu succes!");
+                    MessageBox.Show($"Cuvântul cheie '{keyword}' există deja în lista de cuvinte interzise.");
                 }
                 else
                 {
-                    MessageBox.Show("Cuvântul cheie introdus este gol sau invalid.");
+                    if (!string.IsNullOrWhiteSpace(keyword))
+                    {
+                        cuvinteInterzise.Add(keyword.ToLower());
+                        MessageBox.Show($"Cuvântul cheie '{keyword}' a fost adăugat cu succes!");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cuvântul cheie introdus este gol sau invalid.");
+                    }
                 }
             }
+
         }
 
         private void vizualizareStergereToolStripMenuItem_Click(object sender, EventArgs e)
