@@ -1,15 +1,30 @@
+using Microsoft.Data.Sqlite;
+using Proiect1_MIP.Data;
+
 namespace Proiect1_MIP
 {
     public partial class Form1 : Form
     {
-        List<string> cuvinteInterzise = new List<string> { "six seven", "67", "rizz", "arma", "droguri", "floricica dansatoarea", "PSD", "calin georgescu", "arme" };
+        List<string> cuvinteInterzise = new List<string> {};
         public Form1()
         {
             InitializeComponent();
         }
 
         private async void Form1_Load(object sender, EventArgs e)
-        {
+        { 
+            try
+            {
+                var repository = KeywordRepository.Instance;
+                await repository.InitializeAsync();
+                cuvinteInterzise = await repository.GetAllAsync();
+            }
+            catch (SqliteException ex)
+            {
+                MessageBox.Show("Eroare la accesarea bazei de date", ex.Message);
+                return;
+            }
+
             await webView.EnsureCoreWebView2Async();
             webView.CoreWebView2.NavigationCompleted += WebView_NavigationCompleted;
             webView.CoreWebView2.NavigationStarting += WebView_NavigationStarting;
@@ -97,39 +112,80 @@ namespace Proiect1_MIP
             webView.CoreWebView2.Navigate(HomeUrl);
         }
 
-        private void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
+
+        private async void adaugareToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AddKeywordForm adaugare = new AddKeywordForm();
+
             DialogResult result = adaugare.ShowDialog();
-            if(result == DialogResult.OK)
+
+            if (result == DialogResult.OK)
             {
                 string keyword = adaugare.Keyword;
-                
-                if(cuvinteInterzise.Contains(keyword.ToLower()))
+
+                try
                 {
-                    MessageBox.Show($"Cuvântul cheie '{keyword}' există deja în lista de cuvinte interzise.");
-                }
-                else
-                {
-                    if (!string.IsNullOrWhiteSpace(keyword))
+                    var repository = KeywordRepository.Instance;
+
+                    bool adaugat = await repository.AddAsync(keyword);
+
+                    if (adaugat)
                     {
-                        cuvinteInterzise.Add(keyword.ToLower());
-                        MessageBox.Show($"Cuvântul cheie '{keyword}' a fost adăugat cu succes!");
+                        cuvinteInterzise = await repository.GetAllAsync();
+
+                        MessageBox.Show(
+                            $"Cuvântul cheie '{keyword}' a fost adăugat cu succes!",
+                            "Succes",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
                     }
                     else
                     {
-                        MessageBox.Show("Cuvântul cheie introdus este gol sau invalid.");
+                        MessageBox.Show(
+                            $"Cuvântul cheie '{keyword}' există deja!",
+                            "Atenție",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        );
                     }
                 }
+                catch (SqliteException ex)
+                {
+                    MessageBox.Show(
+                        "Eroare la adăugarea cuvântului în baza de date:\n" + ex.Message,
+                        "Eroare SQLite",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+                }
             }
-
         }
 
-        private void vizualizareStergereToolStripMenuItem_Click(object sender, EventArgs e)
+
+        private async void vizualizareStergereToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ManageKeywordsForm manageForm = new ManageKeywordsForm();
-            manageForm.Keywords = cuvinteInterzise;
-            DialogResult result = manageForm.ShowDialog();
+            try
+            {
+                var repository = KeywordRepository.Instance;
+                cuvinteInterzise = await repository.GetAllAsync();
+                using (ManageKeywordsForm manageForm = new ManageKeywordsForm())
+                {
+                    manageForm.Keywords = new List<string>(cuvinteInterzise);
+                    manageForm.ShowDialog(this);
+                }
+                cuvinteInterzise = await repository.GetAllAsync();
+            }
+            catch (SqliteException ex)
+            {
+                MessageBox.Show(
+                    "Eroare la gestionarea cuvintelor-cheie:\n" + ex.Message,
+                    "Eroare SQLite",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
+
     }
 }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite;
+using Proiect1_MIP.Data;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -27,29 +29,63 @@ namespace Proiect1_MIP
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+
+        private async void btnDelete_Click(object sender, EventArgs e)
         {
-            int validare = lstKeywords.SelectedIndex;
-            if(validare == -1)
+            if (lstKeywords.SelectedItem == null)
             {
-                MessageBox.Show("Selectati un cuvant cheie pentru a-l sterge!");
+                MessageBox.Show("Selectati un cuvant cheie pentru stergere!");
                 return;
             }
-            else
+
+            string selectedKeyword = lstKeywords.SelectedItem.ToString()!;
+
+            DialogResult confirmare = MessageBox.Show(
+                "Sunteti sigur ca doriti sa stergeti cuvantul selectat?",
+                "Confirmare stergere",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (confirmare != DialogResult.Yes)
+                return;
+
+            try
             {
-                var confirmare = MessageBox.Show("Sunteti sigur ca doriti sa stergeti cuvantul cheie selectat?", " YES / NO", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                
-                if(confirmare == DialogResult.Yes)
+                var repository = KeywordRepository.Instance;
+
+                bool sters = await repository.DeleteAsync(selectedKeyword);
+
+                if (sters)
                 {
-                    string? selectedKeyword = lstKeywords.SelectedItem as string;
-                    if (selectedKeyword != null)
-                    {
-                        Keywords.Remove(selectedKeyword);
-                        lstKeywords.Items.Remove(selectedKeyword);
-                    }
+                    Keywords.RemoveAll(k =>
+                        string.Equals(k, selectedKeyword,
+                        StringComparison.OrdinalIgnoreCase));
+
+                    lstKeywords.Items.Remove(selectedKeyword);
+
+                    MessageBox.Show(
+                        $"Cuvantul '{selectedKeyword}' a fost sters cu succes!",
+                        "Succes",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
                 }
-                
+                else
+                {
+                    MessageBox.Show("Cuvantul nu a fost gasit in baza de date.");
+                }
+            }
+            catch (SqliteException ex)
+            {
+                MessageBox.Show(
+                    "Eroare la stergerea din baza de date:\n" + ex.Message,
+                    "Eroare SQLite",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
+
     }
 }
