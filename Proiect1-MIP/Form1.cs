@@ -180,12 +180,12 @@ namespace Proiect1_MIP
             {
                 MessageBox.Show(
                     "Eroare la gestionarea cuvintelor-cheie:\n" + ex.Message,
-                    "Eroare SQLite",
+                    "Eroare SQLitee",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+
             }
         }
-
     }
 }
